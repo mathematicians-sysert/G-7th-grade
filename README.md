@@ -124,7 +124,6 @@
     color: #2d3748;
     font-weight: 600;
   }
-  /* Поле выбора признака */
   .sign-section {
     background: #fffaf0;
     border: 2px dashed #ed8936;
@@ -415,14 +414,14 @@
       <h1>📐 Признаки равенства треугольников</h1>
       <p>Рабочий лист • 7 класс • Геометрия</p>
       <div class="structure-info">
-        <span class="structure-badge">Теория: 2 вопроса</span>
+        <span class="structure-badge">Теория: 4 вопроса</span>
         <span class="structure-badge">Задачи: 5</span>
       </div>
       <div class="timer" id="timer" style="display:none;">⏱ <span id="timerValue">00:00</span></div>
     </div>
     <div class="progress-wrap" id="progressWrap" style="display:none;">
       <div class="progress-info">
-        <span id="progressText">Задание 1 из 7</span>
+        <span id="progressText">Задание 1 из 9</span>
         <span id="scoreText">Баллы: 0</span>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
@@ -460,7 +459,6 @@ function formatDate(d) {
   return `${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()}`;
 }
 
-// Три признака
 const SIGNS = {
   I:   'I признак (по двум сторонам и углу между ними)',
   II:  'II признак (по стороне и двум прилежащим углам)',
@@ -476,9 +474,27 @@ const SIGNS_SHORT = {
 function generateTheoryQuestions() {
   const questions = [];
 
-  // Вопрос 1: Первый признак
-  const correctT1 = 'Если две стороны и угол между ними одного треугольника соответственно равны двум сторонам и углу между ними другого треугольника, то такие треугольники равны.';
+  // ---------- T1: Определение равных треугольников ----------
+  const correctT1 = 'Треугольники называются равными, если их можно наложением совместить так, что все соответственные вершины, стороны и углы совпадут.';
   const wrongT1 = [
+    'Треугольники называются равными, если у них равны только все три стороны.',
+    'Треугольники называются равными, если у них равны только все три угла.',
+    'Треугольники называются равными, если у них равны площади.'
+  ];
+  questions.push({
+    type: 'theory',
+    block: 'Теория',
+    level: 'base',
+    topic: 'Определение',
+    text: `Что значит «треугольники равны»? Выбери верное определение:`,
+    options: shuffle([correctT1, ...wrongT1]),
+    correct: correctT1,
+    explanation: `Равные треугольники — это треугольники, которые при наложении совпадают всеми соответственными элементами: сторонами, углами и вершинами.`
+  });
+
+  // ---------- T2: Первый признак ----------
+  const correctT2 = 'Если две стороны и угол между ними одного треугольника соответственно равны двум сторонам и углу между ними другого треугольника, то такие треугольники равны.';
+  const wrongT2 = [
     'Если три стороны одного треугольника соответственно равны трём сторонам другого треугольника, то такие треугольники равны.',
     'Если сторона и два прилежащих к ней угла одного треугольника соответственно равны стороне и двум прилежащим к ней углам другого треугольника, то такие треугольники равны.',
     'Если две стороны одного треугольника соответственно равны двум сторонам другого треугольника, то такие треугольники равны.'
@@ -488,17 +504,16 @@ function generateTheoryQuestions() {
     block: 'Теория',
     level: 'base',
     topic: '1-й признак',
-    text: `Сформулируй первый признак равенства треугольников (по двум сторонам и углу между ними):`,
-    options: shuffle([correctT1, ...wrongT1]),
-    correct: correctT1,
-    explanation: `Первый признак: если две стороны и угол между ними одного треугольника равны двум сторонам и углу между ними другого, то треугольники равны (по двум сторонам и углу между ними — I признак).`
+    text: `Сформулируй первый признак равенства треугольников:`,
+    options: shuffle([correctT2, ...wrongT2]),
+    correct: correctT2,
+    explanation: `Первый признак (I признак): если две стороны и угол между ними одного треугольника равны двум сторонам и углу между ними другого, то треугольники равны.`
   });
 
-  // Вопрос 2: Второй или третий признак (случайно)
-  const theory2Type = Math.random() < 0.5 ? 'second' : 'third';
-  if (theory2Type === 'second') {
-    const correctT2 = 'Если сторона и два прилежащих к ней угла одного треугольника соответственно равны стороне и двум прилежащим к ней углам другого треугольника, то такие треугольники равны.';
-    const wrongT2 = [
+  // ---------- T3: Второй или третий признак (случайно) ----------
+  if (Math.random() < 0.5) {
+    const correctT3 = 'Если сторона и два прилежащих к ней угла одного треугольника соответственно равны стороне и двум прилежащим к ней углам другого треугольника, то такие треугольники равны.';
+    const wrongT3 = [
       'Если две стороны и угол между ними одного треугольника соответственно равны двум сторонам и углу между ними другого треугольника, то такие треугольники равны.',
       'Если три угла одного треугольника соответственно равны трём углам другого треугольника, то такие треугольники равны.',
       'Если сторона и противолежащий ей угол одного треугольника равны стороне и противолежащему ей углу другого треугольника, то такие треугольники равны.'
@@ -509,13 +524,13 @@ function generateTheoryQuestions() {
       level: 'base',
       topic: '2-й признак',
       text: `Сформулируй второй признак равенства треугольников (по стороне и двум прилежащим углам):`,
-      options: shuffle([correctT2, ...wrongT2]),
-      correct: correctT2,
-      explanation: `Второй признак: если сторона и два прилежащих к ней угла одного треугольника равны стороне и двум прилежащим к ней углам другого, то треугольники равны (по стороне и двум прилежащим углам — II признак).`
+      options: shuffle([correctT3, ...wrongT3]),
+      correct: correctT3,
+      explanation: `Второй признак (II признак): если сторона и два прилежащих к ней угла одного треугольника равны стороне и двум прилежащим к ней углам другого, то треугольники равны.`
     });
   } else {
-    const correctT2 = 'Если три стороны одного треугольника соответственно равны трём сторонам другого треугольника, то такие треугольники равны.';
-    const wrongT2 = [
+    const correctT3 = 'Если три стороны одного треугольника соответственно равны трём сторонам другого треугольника, то такие треугольники равны.';
+    const wrongT3 = [
       'Если две стороны и угол одного треугольника соответственно равны двум сторонам и углу другого треугольника, то такие треугольники равны.',
       'Если сторона и два угла одного треугольника соответственно равны стороне и двум углам другого треугольника, то такие треугольники равны.',
       'Если три угла одного треугольника соответственно равны трём углам другого треугольника, то такие треугольники равны.'
@@ -526,11 +541,29 @@ function generateTheoryQuestions() {
       level: 'base',
       topic: '3-й признак',
       text: `Сформулируй третий признак равенства треугольников (по трём сторонам):`,
-      options: shuffle([correctT2, ...wrongT2]),
-      correct: correctT2,
-      explanation: `Третий признак: если три стороны одного треугольника соответственно равны трём сторонам другого, то такие треугольники равны (по трём сторонам — III признак).`
+      options: shuffle([correctT3, ...wrongT3]),
+      correct: correctT3,
+      explanation: `Третий признак (III признак): если три стороны одного треугольника соответственно равны трём сторонам другого, то такие треугольники равны.`
     });
   }
+
+  // ---------- T4: Свойство равных треугольников ----------
+  const correctT4 = 'В равных треугольниках против равных сторон лежат равные углы, а против равных углов — равные стороны.';
+  const wrongT4 = [
+    'В равных треугольниках все стороны обязательно равны между собой.',
+    'В равных треугольниках все углы обязательно равны между собой.',
+    'В равных треугольниках периметры могут быть разными.'
+  ];
+  questions.push({
+    type: 'theory',
+    block: 'Теория',
+    level: 'base',
+    topic: 'Свойство равных △',
+    text: `Какое свойство выполняется для равных треугольников?`,
+    options: shuffle([correctT4, ...wrongT4]),
+    correct: correctT4,
+    explanation: `Свойство равных треугольников: против равных сторон лежат равные углы, а против равных углов — равные стороны. Также равны соответственные медианы, биссектрисы и высоты.`
+  });
 
   return questions;
 }
@@ -539,9 +572,7 @@ function generateTheoryQuestions() {
 function generateProblems() {
   const problems = [];
 
-  // ================= БАЗОВЫЙ УРОВЕНЬ (2 задачи) =================
-
-  // P1: I признак — найти сторону равного треугольника
+  // P1: I признак — найти сторону
   const sides1 = shuffle([5, 6, 7, 8, 9, 10, 11, 12]).slice(0, 2);
   const a1 = sides1[0], b1 = sides1[1];
   const angle1 = randInt(40, 80);
@@ -552,12 +583,12 @@ function generateProblems() {
     level: 'base',
     topic: 'Нахождение стороны',
     text: `В треугольниках ABC и DEF известно: AB = DE = ${a1} см, BC = EF = ${b1} см, ∠B = ∠E = ${angle1}°. Треугольники равны. AC = ${AC1} см.`,
-    task: `Укажи признак равенства, по которому решается задача, и найди длину стороны DF (в см).`,
+    task: `Укажи признак равенства и найди длину стороны DF (в см).`,
     correct: String(AC1),
     correctSign: 'I',
     formulaHTML: `△ABC = △DEF (по I признаку: AB=DE, BC=EF, ∠B=∠E)<br>AC и DF — соответственные стороны<br>DF = AC = ${AC1} см`,
     formulaText: `△ABC = △DEF (I признак); DF = AC = ${AC1}`,
-    explanation: `По условию AB = DE, BC = EF, ∠B = ∠E — треугольники равны по I признаку (по двум сторонам и углу между ними). Соответственные стороны AC и DF равны: DF = AC = ${AC1} см.`
+    explanation: `По условию AB = DE, BC = EF, ∠B = ∠E — треугольники равны по I признаку. Соответственные стороны равны: DF = AC = ${AC1} см.`
   });
 
   // P2: II признак — найти угол
@@ -579,12 +610,10 @@ function generateProblems() {
     correctSign: 'II',
     formulaHTML: `△ABC = △DEF (по II признаку: AB=DE, ∠A=∠D, ∠B=∠E)<br>∠F = ∠C = 180° − ${angleA2f}° − ${angleB2f}° = ${angleC2f}°`,
     formulaText: `△ABC = △DEF (II признак); ∠F = ∠C = ${angleC2f}°`,
-    explanation: `По II признаку (сторона и два прилежащих угла) △ABC = △DEF. Соответственные углы равны: ∠F = ∠C. Сумма углов треугольника 180°: ∠C = 180° − ${angleA2f}° − ${angleB2f}° = ${angleC2f}°. Значит ∠F = ${angleC2f}°.`
+    explanation: `По II признаку △ABC = △DEF. Соответственные углы равны: ∠F = ∠C. Сумма углов треугольника 180°: ∠C = 180° − ${angleA2f}° − ${angleB2f}° = ${angleC2f}°. Значит ∠F = ${angleC2f}°.`
   });
 
-  // ================= ПОВЫШЕННЫЙ УРОВЕНЬ (2 задачи) =================
-
-  // P3: I признак — найти периметр
+  // P3: III признак — найти периметр
   const a3 = randInt(5, 10);
   const b3 = randInt(6, 11);
   const c3 = randInt(7, 12);
@@ -600,11 +629,10 @@ function generateProblems() {
     correctSign: 'III',
     formulaHTML: `△ABC = △MNK (по III признаку: три стороны равны)<br>MN = AB = ${a3}, NK = BC = ${b3}, MK = AC = ${c3}<br>P = ${a3} + ${b3} + ${c3} = ${P3} см`,
     formulaText: `△ABC = △MNK (III признак); P = ${a3}+${b3}+${c3} = ${P3}`,
-    explanation: `Если все три стороны одного треугольника равны трём сторонам другого, треугольники равны по III признаку. Соответственные стороны равны: MN = ${a3}, NK = ${b3}, MK = ${c3}. Периметр △MNK = ${a3} + ${b3} + ${c3} = ${P3} см.`
+    explanation: `Если все три стороны одного треугольника равны трём сторонам другого, треугольники равны по III признаку. Периметр △MNK = ${a3} + ${b3} + ${c3} = ${P3} см.`
   });
 
-  // P4: II признак — найти сторону через равные треугольники
-  // Даны два равных треугольника по стороне и двум углам.
+  // P4: II признак — найти сторону
   const a4 = randInt(6, 12);
   const b4 = randInt(7, 13);
   const c4 = randInt(8, 14);
@@ -619,12 +647,10 @@ function generateProblems() {
     correctSign: 'II',
     formulaHTML: `△ABC = △DEF (по II признаку: AB=DE, ∠A=∠D, ∠B=∠E)<br>EF и BC — соответственные стороны<br>EF = BC = ${b4} см`,
     formulaText: `△ABC = △DEF (II признак); EF = BC = ${b4}`,
-    explanation: `По II признаку (сторона AB = DE и два прилежащих угла ∠A = ∠D, ∠B = ∠E) △ABC = △DEF. Соответственные стороны равны: EF = BC = ${b4} см.`
+    explanation: `По II признаку △ABC = △DEF. Соответственные стороны равны: EF = BC = ${b4} см.`
   });
 
-  // ================= ВЫСОКИЙ УРОВЕНЬ (1 задача) =================
-
-  // P5: Составная задача — медианы в равных треугольниках
+  // P5: Составная задача — медианы
   const BM5 = randInt(4, 10);
   const a5 = randInt(6, 12);
   const b5 = randInt(7, 13);
@@ -639,13 +665,12 @@ function generateProblems() {
     correctSign: 'I',
     formulaHTML: `△ABC = △DEF (по I признаку: AB=DE, BC=EF, ∠B=∠E)<br>В равных треугольниках соответственные медианы равны<br>EN = BM = ${BM5} см`,
     formulaText: `△ABC = △DEF (I признак); EN = BM = ${BM5}`,
-    explanation: `По I признаку (AB = DE, BC = EF, ∠B = ∠E) △ABC = △DEF. В равных треугольниках все соответственные элементы равны, в том числе медианы, проведённые к равным сторонам. Значит EN = BM = ${BM5} см.`
+    explanation: `По I признаку △ABC = △DEF. В равных треугольниках все соответственные элементы равны, в том числе медианы. Значит EN = BM = ${BM5} см.`
   });
 
   return shuffle(problems);
 }
 
-// ============ ГЕНЕРАТОР ВСЕХ ЗАДАЧ ============
 function generateQuestions() {
   const theory = generateTheoryQuestions();
   const problems = generateProblems();
@@ -675,7 +700,6 @@ function levelClass(level) {
   return 'level-high';
 }
 
-// ============ ЭКРАНЫ ============
 const content = document.getElementById('content');
 const progressWrap = document.getElementById('progressWrap');
 const timerEl = document.getElementById('timer');
@@ -711,13 +735,14 @@ function showRegistration() {
         <button class="btn btn-primary" id="startBtn">Начать работу →</button>
       </div>
       <div class="notice">
-        ⚠️ Тебе предстоит выполнить <strong>7 заданий</strong> по теме «Признаки равенства треугольников»:<br>
-        • <strong>Блок «Теория»</strong> — 2 вопроса (выбор формулировки)<br>
+        ⚠️ Тебе предстоит выполнить <strong>9 заданий</strong> по теме «Признаки равенства треугольников»:<br>
+        • <strong>Блок «Теория»</strong> — 4 вопроса (выбор формулировки)<br>
         • <strong>Блок «Задачи»</strong> — 5 задач разного уровня:<br>
         &nbsp;&nbsp;— <span class="q-level level-base" style="margin-left:0;">Базовый</span> 2 задачи<br>
         &nbsp;&nbsp;— <span class="q-level level-advanced" style="margin-left:0;">Повышенный</span> 2 задачи<br>
         &nbsp;&nbsp;— <span class="q-level level-high" style="margin-left:0;">Высокий</span> 1 задача<br><br>
         📌 В задачах нужно <strong>выбрать признак равенства</strong> и ввести числовой ответ.<br>
+        📌 При каждом запуске формируются <strong>новые задания</strong>.<br>
         📌 После завершения файл со статистикой будет <strong>автоматически скачан</strong>.<br>
         ⏱ <strong>Время отсчитывается с момента открытия страницы</strong>.
       </div>
@@ -749,6 +774,7 @@ function startTest() {
   if (!valid) return;
 
   student = { lastName, firstName };
+  // При каждом запуске — новые задания
   questions = generateQuestions();
   current = 0;
   score = 0;
@@ -787,8 +813,6 @@ function renderQuestion() {
     html += `</div>`;
   } else {
     html += `<div class="q-task">🎯 ${q.task}</div>`;
-
-    // Блок выбора признака
     html += `<div class="sign-section">
       <div class="sign-section-title">📌 Выбери признак равенства треугольников:</div>
       <div class="sign-options" id="signOptions">
@@ -806,7 +830,6 @@ function renderQuestion() {
         </label>
       </div>
     </div>`;
-
     html += `<input type="text" class="input-answer" id="userInput" placeholder="Введи числовой ответ..." autocomplete="off">`;
   }
 
@@ -830,7 +853,6 @@ function renderQuestion() {
       });
     });
   } else {
-    // Обработка выбора признака
     document.querySelectorAll('.sign-option').forEach(opt => {
       opt.addEventListener('click', () => {
         document.querySelectorAll('.sign-option').forEach(o => o.classList.remove('selected'));
@@ -863,8 +885,7 @@ function checkAnswer() {
   const q = questions[current];
   let isCorrect = false;
   let userAnswer = '';
-  let signCorrect = null;
-  let signStatus = 'n/a'; // 'ok', 'no', 'n/a'
+  let signStatus = 'n/a';
 
   if (q.type === 'theory') {
     userAnswer = selectedOption;
@@ -895,14 +916,12 @@ function checkAnswer() {
       numCorrect = true;
     }
 
-    // Проверка признака
-    signCorrect = (selectedSign === q.correctSign);
+    const signCorrect = (selectedSign === q.correctSign);
     signStatus = signCorrect ? 'ok' : 'no';
 
     input.style.borderColor = numCorrect ? '#38a169' : '#e53e3e';
     input.style.background = numCorrect ? '#c6f6d5' : '#fed7d7';
 
-    // Подсветка выбранных признаков
     document.querySelectorAll('.sign-option').forEach(opt => {
       opt.style.pointerEvents = 'none';
       if (opt.dataset.sign === q.correctSign) {
@@ -914,10 +933,8 @@ function checkAnswer() {
       }
     });
 
-    // Задача считается верной, если И ответ, И признак верны
     isCorrect = numCorrect && signCorrect;
 
-    // Сохраняем раздельно для статистики
     q._numCorrect = numCorrect;
     q._signCorrect = signCorrect;
     q._userSign = selectedSign;
@@ -949,7 +966,6 @@ function checkAnswer() {
       ${!isCorrect ? `Правильная формулировка: <strong>${q.correct}</strong><br>` : ''}
       ${q.explanation}`;
   } else {
-    // Для задач — детальный фидбек по двум частям
     let feedbackClass = 'wrong';
     let statusLine = '';
     if (q._numCorrect && q._signCorrect) {
@@ -1000,7 +1016,6 @@ function buildFileContent() {
     if (a.correct) byLevel[a.level].correct++;
   });
 
-  // Подсчёт отдельно по признакам (только для задач)
   const signStats = { I: { total: 0, correct: 0 }, II: { total: 0, correct: 0 }, III: { total: 0, correct: 0 } };
   answers.forEach(a => {
     if (a.sign !== '—') {
@@ -1031,7 +1046,7 @@ function buildFileContent() {
   c += `  Процент: ${percent}%\n`;
   c += `\n`;
   c += `РЕЗУЛЬТАТЫ ПО УРОВНЯМ\n`;
-  c += `  Базовый (4 задания):        ${byLevel.base.correct} / ${byLevel.base.total}\n`;
+  c += `  Базовый (6 заданий):        ${byLevel.base.correct} / ${byLevel.base.total}\n`;
   c += `  Повышенный (2 задания):     ${byLevel.advanced.correct} / ${byLevel.advanced.total}\n`;
   c += `  Высокий (1 задание):        ${byLevel.high.correct} / ${byLevel.high.total}\n`;
   c += `\n`;
@@ -1107,7 +1122,7 @@ function showResult() {
   if (percent === 100) { emoji = '🏆'; title = 'Превосходно!'; message = 'Все задания выполнены верно! Ты отлично знаешь признаки равенства треугольников.'; }
   else if (percent >= 80) { emoji = '🎉'; title = 'Отличный результат!'; message = 'Ты хорошо владеешь темой. Ещё чуть-чуть — и будет идеально!'; }
   else if (percent >= 60) { emoji = '👍'; title = 'Хороший результат'; message = 'Базовые навыки усвоены. Повтори признаки равенства треугольников и их применение в задачах.'; }
-  else if (percent >= 40) { emoji = '📚'; title = 'Нужно подтянуть'; message = 'Рекомендуем повторить формулировки трёх признаков равенства треугольников и научиться их распознавать в задачах.'; }
+  else if (percent >= 40) { emoji = '📚'; title = 'Нужно подтянуть'; message = 'Рекомендуем повторить формулировки признаков равенства треугольников и научиться их распознавать.'; }
   else { emoji = '💪'; title = 'Не сдавайся!'; message = 'Перечитай теорию о признаках равенства треугольников и попробуй ещё раз.'; }
 
   let details = answers.map((a, i) => {
@@ -1158,7 +1173,7 @@ function showResult() {
       </div>
       <div class="btn-row" style="justify-content:center;">
         <button class="btn btn-success" id="downloadAgainBtn">📥 Скачать файл ещё раз</button>
-        <button class="btn btn-secondary" id="restartBtn">🔄 Пройти ещё раз</button>
+        <button class="btn btn-secondary" id="restartBtn">🔄 Пройти ещё раз (с новыми заданиями)</button>
       </div>
     </div>
   `;
